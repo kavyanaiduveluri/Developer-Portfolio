@@ -1,0 +1,222 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kavya | Developer Portfolio</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <h2 class="logo">Kavya.</h2>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+        
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+  
+    <section id="home" class="hero">
+
+        <div class="hero-content">
+
+            <h1>Hello, I'm <span>Kavya</span></h1>
+
+            <h2>Full Stack Developer</h2>
+
+            <p>
+                I am an enthusiastic Computer Science Engineering
+                student and aspiring Software Developer with a
+                strong interest in building real-world applications.
+
+                I have a foundation in Java, HTML, CSS, JavaScript,
+                and MySQL, along with an understanding of
+                Object-Oriented Programming (OOP), Database
+                Management Systems (DBMS), and Problem-Solving.
+
+                As a fresher, I am passionate about learning new
+                technologies, improving my programming skills,
+                and exploring software development.
+            </p>
+
+            
+
+        </div>
+
+        <div class="hero-image">
+            <img src="kavya.png" alt="Kavya Profile Photo">
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about" class="section">
+
+        <h2>About Me</h2>
+
+        <p>
+            I am an enthusiastic Computer Science Engineering
+            student and aspiring Software Developer.
+
+            I enjoy learning new technologies, developing
+            practical projects, solving programming problems,
+            and improving my technical skills.
+
+            My goal is to build a successful career in
+            software development.
+        </p>
+
+    </section>
+
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+
+        <h2>My Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill">Java</div>
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">OOP</div>
+            <div class="skill">Logical Thinking</div>
+            <div class="skill">Problem-Solving</div>
+
+        </div>
+
+    </section>
+
+ <h2>Contact Me</h2>
+
+        <p>
+            Email:
+            <a href="mailto:kavyanaiduveluri@gmail.com">
+                kavyanaiduveluri@gmail.com
+            </a>
+        </p>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/kavyanaiduveluri"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit GitHub
+            </a>
+        </p>
+
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/in/veluri-kavya-947796321/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Visit LinkedIn
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Kavya. All Rights Reserved.</p>
+    </footer>
+
+
+    <!-- JavaScript: Load Projects from MySQL -->
+    <script>
+
+        fetch('http://localhost:5000/api/projects')
+
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error('Failed to fetch projects');
+                }
+
+                return response.json();
+
+            })
+
+            .then(projects => {
+
+                const container =
+                    document.getElementById('projects-container');
+
+                container.innerHTML = '';
+
+                if (projects.length === 0) {
+                    container.textContent = 'No projects available.';
+                    return;
+                }
+
+                projects.forEach(project => {
+
+                    const card = document.createElement('div');
+                    card.className = 'project-card';
+
+                    const name = document.createElement('h3');
+                    name.textContent = project.name;
+
+                    const technology = document.createElement('p');
+                    technology.textContent =
+                        'Technology: ' + project.technology;
+
+                    const description = document.createElement('p');
+                    description.textContent = project.description;
+
+                    card.append(name, technology, description);
+
+                    // GitHub Button
+                    if (project.github_link &&
+                        project.github_link.trim() !== '') {
+
+                        const github = document.createElement('a');
+
+                        github.href = project.github_link;
+                        github.textContent = 'View on GitHub';
+                        github.target = '_blank';
+                        github.rel = 'noopener noreferrer';
+                        github.className = 'github-btn';
+
+                        card.appendChild(github);
+
+                    }
+
+                    container.appendChild(card);
+
+                });
+
+            })
+
+            .catch(error => {
+
+                document.getElementById('projects-container')
+                    .textContent =
+                    'Unable to load projects. Please try again.';
+
+                console.error('Error loading projects:', error);
+
+            });
+
+    </script>
+
+</body>
+</html>
