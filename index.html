@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,14 +20,13 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#skills">Skills</a></li>
-        
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-
-  
+    <!-- Home Section -->
     <section id="home" class="hero">
 
         <div class="hero-content">
@@ -53,8 +50,6 @@
                 and exploring software development.
             </p>
 
-            
-
         </div>
 
         <div class="hero-image">
@@ -62,7 +57,6 @@
         </div>
 
     </section>
-
 
     <!-- About Section -->
     <section id="about" class="section">
@@ -82,7 +76,6 @@
         </p>
 
     </section>
-
 
     <!-- Skills Section -->
     <section id="skills" class="section">
@@ -104,7 +97,21 @@
 
     </section>
 
- <h2>Contact Me</h2>
+    <!-- Projects Section: Data from MySQL -->
+    <section id="projects" class="section">
+
+        <h2>My Projects</h2>
+
+        <div id="projects-container" class="projects-container">
+            <p>Loading projects...</p>
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+
+        <h2>Contact Me</h2>
 
         <p>
             Email:
@@ -133,32 +140,30 @@
 
     </section>
 
-
     <!-- Footer -->
     <footer>
         <p>© 2026 Kavya. All Rights Reserved.</p>
     </footer>
 
-
-    <!-- JavaScript: Load Projects from MySQL -->
+    <!-- JavaScript: Fetch Projects from MySQL -->
     <script>
 
-        fetch('http://localhost:5000/api/projects')
+        async function loadProjects() {
 
-            .then(response => {
+            const container =
+                document.getElementById('projects-container');
+
+            try {
+
+                const response = await fetch(
+                    'http://localhost:5000/api/projects'
+                );
 
                 if (!response.ok) {
                     throw new Error('Failed to fetch projects');
                 }
 
-                return response.json();
-
-            })
-
-            .then(projects => {
-
-                const container =
-                    document.getElementById('projects-container');
+                const projects = await response.json();
 
                 container.innerHTML = '';
 
@@ -184,7 +189,6 @@
 
                     card.append(name, technology, description);
 
-                    // GitHub Button
                     if (project.github_link &&
                         project.github_link.trim() !== '') {
 
@@ -204,19 +208,21 @@
 
                 });
 
-            })
-
-            .catch(error => {
-
-                document.getElementById('projects-container')
-                    .textContent =
-                    'Unable to load projects. Please try again.';
+            } catch (error) {
 
                 console.error('Error loading projects:', error);
 
-            });
+                container.textContent =
+                    'Unable to load projects. Please try again.';
+
+            }
+
+        }
+
+        loadProjects();
 
     </script>
 
 </body>
 </html>
+
